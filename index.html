@@ -1,475 +1,198 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samuel Bozio - Portfólio AOL 99</title>
-    <style>
-        :root {
-            /* Paleta Windows 95 */
-            --win-gray: #c0c0c0;
-            --win-dark: #808080;
-            --win-light: #ffffff;
-            --win-black: #000000;
-            --win-blue-dark: #000080;
-            --win-blue-light: #1084d0;
-            
-            /* Toque Vaporwave */
-            --vapor-pink: #ff71ce;
-            --vapor-cyan: #01cdfe;
-            --vapor-bg: #2b213a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel Bozio – Full Stack Developer</title>
+<meta name="claude:search" content="Personal portfolio of Samuel Bozio, a Full Stack developer focused on .NET and React. The page shows selected projects with GitHub links, LinkedIn recommendations from colleagues, and contact details. Clean, type-driven look with light and dark themes. Similar to an online developer resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#14192b; --muted:#566079; --line:#d9dfec;
+  --accent:#2f4bff; --accent-ink:#ffffff; --soft:#e6eaff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1220; --surface:#161c30; --ink:#eef1fb; --muted:#9aa5c4; --line:#262e4a;
+    --accent:#7d92ff; --accent-ink:#0e1220; --soft:#1e2748;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1220; --surface:#161c30; --ink:#eef1fb; --muted:#9aa5c4; --line:#262e4a;
+  --accent:#7d92ff; --accent-ink:#0e1220; --soft:#1e2748;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque','Instrument Sans',sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
-        * {
-            box-sizing: border-box;
-        }
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.nav .logo{font:700 20px 'Bricolage Grotesque',sans-serif;text-decoration:none}
+.nav nav{display:flex;gap:22px;align-items:center;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:16px}
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Tahoma', 'Verdana', sans-serif;
-            background-color: var(--vapor-bg);
-            background-image: 
-                linear-gradient(rgba(255, 113, 206, 0.2) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(1, 205, 254, 0.2) 1px, transparent 1px);
-            background-size: 40px 40px;
-            background-position: center bottom;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(3rem,10.5vw,7.6rem);font-weight:800;letter-spacing:-.045em;line-height:.92}
+.hero h1 span{display:block;color:var(--accent)}
+.hero p.lead{max-width:34em;font-size:clamp(1.1rem,2.2vw,1.4rem);color:var(--muted);margin:32px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;padding:0;list-style:none}
+.stack li{background:var(--soft);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500}
 
-        .bevel-up {
-            background: var(--win-gray);
-            border-top: 2px solid var(--win-light);
-            border-left: 2px solid var(--win-light);
-            border-right: 2px solid var(--win-dark);
-            border-bottom: 2px solid var(--win-black);
-            box-shadow: 1px 1px 0px 0px rgba(0,0,0,0.5);
-        }
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:36px}
 
-        .bevel-down {
-            border-top: 2px solid var(--win-dark);
-            border-left: 2px solid var(--win-dark);
-            border-right: 2px solid var(--win-light);
-            border-bottom: 2px solid var(--win-light);
-            background: #fff;
-        }
+.project{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:8px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.project:first-of-type{border-top:1px solid var(--line)}
+.project h3{font-size:1.4rem}
+.project p{margin:0;color:var(--muted);font-size:16px}
+.project .tags{font-size:13px;color:var(--accent);font-weight:600;text-align:right;white-space:nowrap}
+.project:hover h3{color:var(--accent)}
+.project:hover{background:linear-gradient(90deg,var(--soft),transparent)}
 
-        .main-window {
-            width: 95%;
-            max-width: 1200px;
-            height: 90vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+blockquote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+blockquote p{margin:0 0 18px;font-size:16px}
+blockquote footer{font-size:14px;color:var(--muted)}
+blockquote footer b{display:block;color:var(--ink);font-size:15px}
 
-        .title-bar {
-            background: linear-gradient(90deg, var(--win-blue-dark), var(--win-blue-light));
-            padding: 4px 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: white;
-            font-weight: bold;
-            letter-spacing: 1px;
-            font-size: 14px;
-        }
+.contact h2{font-size:clamp(2.4rem,7vw,5rem)!important;max-width:12em}
+.contact .actions{margin-top:8px}
+footer.end{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
-        .window-controls button {
-            width: 20px;
-            height: 20px;
-            font-size: 10px;
-            font-weight: bold;
-            line-height: 1;
-            margin-left: 4px;
-            cursor: pointer;
-        }
-
-        .menu-bar {
-            padding: 4px;
-            display: flex;
-            gap: 15px;
-            font-size: 12px;
-            border-bottom: 1px solid var(--win-dark);
-        }
-
-        .menu-item {
-            cursor: pointer;
-        }
-        .menu-item:hover {
-            text-decoration: underline;
-        }
-
-        .toolbar {
-            padding: 8px;
-            display: flex;
-            gap: 10px;
-            border-bottom: 1px solid var(--win-dark);
-            overflow-x: auto;
-        }
-
-        .tool-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            width: 60px;
-            height: 50px;
-            font-size: 10px;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .icon-placeholder {
-            font-size: 20px;
-            margin-bottom: 2px;
-        }
-
-        .app-body {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 220px 1fr 200px;
-            gap: 4px;
-            padding: 4px;
-            background: var(--win-gray);
-            overflow: hidden;
-        }
-
-        .sidebar-left {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .channel-list {
-            flex: 1;
-            padding: 5px;
-            overflow-y: auto;
-        }
-
-        .channel-btn {
-            display: block;
-            width: 100%;
-            padding: 8px;
-            margin-bottom: 4px;
-            text-align: left;
-            font-size: 12px;
-            font-weight: bold;
-            background: var(--win-gray);
-            border: 2px solid transparent;
-            cursor: pointer;
-        }
-
-        .channel-btn:hover {
-            background: var(--win-blue-dark);
-            color: white;
-            border: 2px dotted white;
-        }
-
-        .browser-area {
-            background: white;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            position: relative;
-        }
-
-        .browser-header {
-            background: linear-gradient(to bottom, #e0e0e0, #ffffff);
-            padding: 15px;
-            border-bottom: 2px solid var(--win-dark);
-        }
-
-        .hero-title {
-            font-family: 'Times New Roman', serif;
-            font-size: 2.5rem;
-            margin: 0;
-            color: var(--win-black);
-        }
-        
-        .hero-subtitle {
-            color: var(--win-blue-dark);
-            font-style: italic;
-        }
-
-        .content-grid {
-            padding: 20px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .article-title {
-            color: var(--win-blue-dark);
-            text-decoration: underline;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            display: block;
-        }
-
-        .resume-alert {
-            background: #ffffc0;
-            border: 1px solid #999;
-            padding: 10px;
-            margin-top: 15px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-        }
-
-        .buddy-content {
-            background: white;
-            flex: 1;
-            padding: 5px;
-            font-size: 12px;
-            font-family: 'Courier New', monospace;
-        }
-
-        .buddy-item {
-            cursor: pointer;
-            padding: 2px 0;
-        }
-        .buddy-item:hover {
-            background: var(--win-blue-dark);
-            color: white;
-        }
-        .status-idle { color: #888; }
-        .status-online { color: green; font-weight: bold; }
-
-        .vapor-ad {
-            margin-top: 20px;
-            background: black;
-            color: var(--vapor-pink);
-            padding: 10px;
-            text-align: center;
-            font-family: 'Courier New';
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { text-shadow: 0 0 5px var(--vapor-pink); }
-            50% { text-shadow: 0 0 15px var(--vapor-cyan); }
-            100% { text-shadow: 0 0 5px var(--vapor-pink); }
-        }
-
-        @media (max-width: 900px) {
-            .app-body {
-                grid-template-columns: 1fr;
-                overflow-y: auto;
-            }
-            .sidebar-left, .sidebar-right {
-                display: none;
-            }
-            .toolbar {
-                display: none;
-            }
-        }
-    </style>
+@media (max-width:720px){
+  .project{grid-template-columns:1fr}
+  .project .tags{text-align:left;white-space:normal}
+  .nav nav a.hide{display:none}
+  .hero{padding-top:40px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .btn,.project h3{transition:transform .15s,color .15s}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="#top">Samuel Bozio</a>
+    <nav aria-label="Main">
+      <a class="hide" href="#projects">Projects</a>
+      <a class="hide" href="#recommendations">Recommendations</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" aria-label="Toggle light and dark theme" type="button">◐</button>
+    </nav>
+  </header>
 
-    <div class="main-window bevel-up">
-        
-        <div class="title-bar">
-            <span>America Online - [Bem-vindo, SamuelBozio!]</span>
-            <div class="window-controls">
-                <button class="bevel-up">_</button>
-                <button class="bevel-up">□</button>
-                <button class="bevel-up">X</button>
-            </div>
-        </div>
-
-        <div class="menu-bar">
-            <span class="menu-item">Arquivo</span>
-            <span class="menu-item">Editar</span>
-            <span class="menu-item">Janela</span>
-            <span class="menu-item">Desconectar</span>
-            <span class="menu-item">Ajuda</span>
-        </div>
-
-        <div class="toolbar">
-            <div class="tool-btn bevel-up" onclick="window.location.href='mailto:contact@samuelbozio.com'">
-                <div class="icon-placeholder">📧</div>
-                Ler E-mails
-            </div>
-            <div class="tool-btn bevel-up">
-                <div class="icon-placeholder">📝</div>
-                Escrever
-            </div>
-            <div class="tool-btn bevel-up" onclick="window.open('https://github.com/samuelbozio', '_blank')">
-                <div class="icon-placeholder">💾</div>
-                Meus Arquivos
-            </div>
-            <div class="tool-btn bevel-up">
-                <div class="icon-placeholder">❤️</div>
-                Favoritos
-            </div>
-            <div class="tool-btn bevel-up">
-                <div class="icon-placeholder">🌐</div>
-                Internet
-            </div>
-        </div>
-
-        <div style="padding: 4px; display: flex; align-items: center; gap: 5px; border-bottom: 1px solid gray;">
-            <span style="font-size: 11px;">Endereço:</span>
-            <input type="text" value="http://www.samuelbozio.com/portfolio" style="flex: 1; border: 2px solid gray; border-style: inset; padding: 2px;">
-            <button class="bevel-up" style="padding: 0 10px; cursor: pointer;">Ir</button>
-        </div>
-
-        <div class="app-body">
-            
-            <div class="sidebar-left">
-                <div class="bevel-up channel-list">
-                    <div style="text-align: center; margin-bottom: 10px;">
-                        <span style="font-size: 30px; color: var(--win-blue-light);">⚠️</span><br>
-                        <b>SAMUEL<br>ONLINE</b>
-                    </div>
-                    <button class="channel-btn">👋 Boas-vindas</button>
-                    <button class="channel-btn">💻 Computação</button>
-                    <button class="channel-btn">🎮 Jogos</button>
-                    <button class="channel-btn">💼 Local de Trabalho</button>
-                    <button class="channel-btn">🌐 Desenvolvimento Web</button>
-                    <button class="channel-btn">🎨 Criatividade</button>
-                </div>
-            </div>
-
-            <div class="browser-area bevel-down">
-                <div class="browser-header">
-                    <h1 class="hero-title">Bem-vindo, Hoje no Samuel's</h1>
-                    <span class="hero-subtitle">4 de Agosto de 2025 // Clima: Nublado na Sala de Servidores</span>
-                </div>
-
-                <div class="content-grid">
-                    <div>
-                        <div style="margin-bottom: 20px;">
-                            <img src="https://picsum.photos/seed/tech/400/200" style="width: 100%; border: 1px solid black; margin-bottom: 10px;">
-                            <h3 style="margin: 0;">DESENVOLVEDOR FULL STACK</h3>
-                            <p style="font-size: 13px;">Arquitetura escalável, código limpo e UX intuitiva são os pilares do meu processo de desenvolvimento.</p>
-                            
-                            <div class="resume-alert">
-                                <b>AVISO DO SISTEMA:</b><br>
-                                Currículo.doc disponível para download.<br>
-                                <a href="https://docs.google.com/document/d/1KuuIF7R9K_-kcEGCoAG1KJdYFXJm13RJYGRwno5-lRU/edit?usp=sharing" target="_blank" style="color: blue;">[Clique Aqui para Baixar]</a>
-                            </div>
-                            <br>
-                            <div class="testimonials-container">
-                            <div class="bevel-up" style="background: #e0e0e0; padding: 5px; margin-bottom: 10px; font-weight: bold;">
-                                💬 Recomendações do LinkedIn (Livro de Visitas)
-                            </div>
-                            
-                            <div class="bevel-down" style="padding: 10px; height: 350px; overflow-y: scroll; background: #fff; font-size: 12px;">
-                                
-                                <div style="margin-bottom: 15px; border-bottom: 1px dotted #808080; padding-bottom: 10px;">
-                                    <b style="color: var(--win-blue-dark);">Gabriel Soares</b> 
-                                    <i style="color: #666; font-size: 10px;"> - Rodosoft Tecnologia</i>
-                                    <p style="margin-top: 5px;">"Samuel sempre se mostrou interessado e extremamente dedicado... tem um olhar crítico e tenta sempre achar soluções novas. Possui postura profissional adequada, independente da hierarquia."</p>
-                                </div>
-
-                                <div style="margin-bottom: 15px; border-bottom: 1px dotted #808080; padding-bottom: 10px;">
-                                    <b style="color: var(--win-blue-dark);">Nicolas Gabriel</b> 
-                                    <i style="color: #666; font-size: 10px;"> - Rodosoft Tecnologia</i>
-                                    <p style="margin-top: 5px;">"Trabalhar com o Samuel foi uma experiência muito positiva. Além de ser um desenvolvedor tecnicamente sólido, ele se destaca pela proatividade, organização e facilidade em trabalhar em equipe."</p>
-                                </div>
-                        
-                                <div style="margin-bottom: 15px; border-bottom: 1px dotted #808080; padding-bottom: 10px;">
-                                    <b style="color: var(--win-blue-dark);">Rian Souza</b> 
-                                    <i style="color: #666; font-size: 10px;"> - GVDasa</i>
-                                    <p style="margin-top: 5px;">"Desenvolvedor Full Stack .NET muito competente e comprometido. Atua com segurança tanto no backend quanto no frontend, sempre buscando soluções performáticas."</p>
-                                </div>
-
-                                <div style="margin-bottom: 15px; border-bottom: 1px dotted #808080; padding-bottom: 10px;">
-                                    <b style="color: var(--win-blue-dark);">Mauricio Moreira</b> 
-                                    <i style="color: #666; font-size: 10px;"> - GVDasa</i>
-                                    <p style="margin-top: 5px;">"Trabalhar com o Samuel foi uma experiência muito positiva. Ele é um desenvolvedor Full Stack que se destaca pela responsabilidade, organização e visão prática na construção de soluções. Tem facilidade para transitar entre backend e frontend, sempre com foco em qualidade, clareza de código e entrega de valor ao time."</p>
-                                </div>
-                        
-                                <div style="margin-bottom: 15px;">
-                                    <b style="color: var(--win-blue-dark);">Arthur Viegas</b>
-                                    <i style="color: #666; font-size: 10px;"> - GVDasa</i>
-                                    <p style="margin-top: 5px;">"Extremamente competente e colaborativo. Sua contribuição vai além do código, inspirando toda a equipe a buscar melhorias tanto na parte técnica quanto pessoal."</p>
-                                </div>
-
-                                <div style="margin-bottom: 15px;">
-                                    <b style="color: var(--win-blue-dark);">Michel Barbosa</b>
-                                    <i style="color: #666; font-size: 10px;"> - Rodosoft</i>
-                                    <p style="margin-top: 5px;">"Samuel é um dos melhores desenvolvedores que tive o prazer de trabalhar, suas habilidades analíticas e foco em soluções, fazem dele um profissional com altas competências e talento para tecnologias!"</p>
-                                </div>
-                        
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="bevel-up" style="background: #e0e0e0; padding: 5px; margin-bottom: 10px; font-weight: bold;">
-                            📂 Trabalhos Selecionados (Top Pick)
-                        </div>
-                        
-                        <div style="font-size: 13px; overflow-y: auto; max-height: 350px;">
-                            <a href="https://github.com/samuelbozio/BolsoFacil-TesteTecnico-Csharp-React-PLENO" class="article-title" target="_blank">01. Bolso Fácil - Full Stack</a>
-                            <p>Projeto avançado usando <b>DDD</b>, <b>C#</b> e <b>React</b>. Inclui <b>Entity Framework</b>, <b>Logging Estruturado</b> e containers <b>Docker</b>.</p>
-                        
-                            <a href="https://github.com/samuelbozio/Teste_OverStep" class="article-title" target="_blank">02. OverStep Teste Técnico - FullStack</a>
-                            <p>Implementação de backend <b>Node.js</b> limpo para processamento de dados, com frontend responsivo e leve.</p>
-                        
-                            <a href="https://github.com/samuelbozio/TesteTecnicoVersoTech" class="article-title" target="_blank">03. Gerenciador Poke-Redux</a>
-                            <p>Desafio de frontend usando <b>React</b> e <b>Redux</b> para gerenciamento de estado, consumindo a <b>PokeAPI</b> com chamadas assíncronas otimizadas.</p>
-                        
-                            <a href="https://github.com/samuelbozio/TesteInterProcess-ClinicaACME" class="article-title" target="_blank">04. Sistema Clínica ACME</a>
-                            <p>Software de gestão robusto usando <b>Entity Framework Core</b> para ORM e <b>LINQ</b> para filtragem complexa de dados e relacionamentos.</p>
-                        
-                            <a href="https://github.com/samuelbozio/Shared-Drawing-Panel.js" class="article-title" target="_blank">05. Painel de Desenho em Tempo Real</a>
-                            <p>Aplicativo de canvas multiusuário alimentado por <b>WebSockets</b> e <b>JavaScript</b> moderno.</p>
-                        
-                            <a href="https://github.com/samuelbozio/Flutter_AppLayout" class="article-title" target="_blank">06. UI E-Commerce Flutter</a>
-                            <p>Design de interface móvel focado em experiência do usuário e animações fluidas usando <b>Flutter/Dart</b>.</p>
-                        
-                            <a href="https://github.com/samuelbozio/AudioVisualizer_JavaScript/tree/main" class="article-title" target="_blank">07. Visualizador de Áudio JS</a>
-                            <p>Projeto experimental usando <b>Web Audio API</b> para criar visualizações de frequência sonora em tempo real.</p>
-
-                            <a href="https://github.com/samuelbozio/3D-House-Viewer_threejs" class="article-title" target="_blank">08. Visualizador 3D de Construções</a>
-                            <p>Visualizador 3D de construções utilizando <b>ThreeJS</b></p>
-                        </div>
-
-                        <div class="vapor-ad bevel-down">
-                            NOVA TECNOLOGIA QUENTE!<br>
-                            CLIQUE AQUI PARA APRENDER FLUTTER
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sidebar-left"> 
-                <div class="bevel-up" style="height: 100%; display: flex; flex-direction: column;">
-                    <div class="title-bar" style="font-size: 11px; padding: 2px;">Lista de Amigos</div>
-                    <div class="buddy-content bevel-down">
-                        <div style="margin-bottom: 5px;"><b>Amigos Online</b></div>
-                        <div class="buddy-item status-online">Recrutador_01</div>
-                        <div class="buddy-item status-online">TechLead_Bob</div>
-                        <div class="buddy-item status-idle">RH_Departamento</div>
-                        <div class="buddy-item status-idle">JavaFanboy99</div>
-                        <br>
-                        <div style="margin-bottom: 5px;"><b>Offline</b></div>
-                        <div class="buddy-item">MeuTempoLivre</div>
-                    </div>
-                    <div style="padding: 5px; text-align: center;">
-                        <button class="bevel-up" style="padding: 2px 8px; cursor: pointer;">IM</button>
-                        <button class="bevel-up" style="padding: 2px 8px; cursor: pointer;">Configurar</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="bevel-down" style="padding: 2px 5px; background: #e0e0e0; font-size: 11px; color: #555;">
-            Conectado a 56k... | Tempo Restante: ∞
-        </div>
+  <main id="top">
+    <div class="hero">
+      <h1>Samuel<span>Bozio</span></h1>
+      <p class="lead">Full Stack Developer. Scalable architecture, clean code, and intuitive UX are the pillars of my development process.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://docs.google.com/document/d/1KuuIF7R9K_-kcEGCoAG1KJdYFXJm13RJYGRwno5-lRU/edit?usp=sharing" target="_blank" rel="noopener">View résumé</a>
+        <a class="btn" href="https://github.com/samuelbozio" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <ul class="stack" aria-label="Technologies">
+        <li>C#</li><li>.NET</li><li>Entity Framework</li><li>React</li><li>Redux</li><li>Node.js</li><li>Flutter</li><li>JavaScript</li><li>Three.js</li><li>Docker</li><li>DDD</li>
+      </ul>
     </div>
+  </main>
+</div>
 
+<section id="projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <a class="project" href="https://github.com/samuelbozio/BolsoFacil-TesteTecnico-Csharp-React-PLENO" target="_blank" rel="noopener">
+      <h3>Bolso Fácil</h3>
+      <p>Advanced full stack project built with DDD, Entity Framework, structured logging, and Docker containers.</p>
+      <span class="tags">C# · React · Docker</span>
+    </a>
+    <a class="project" href="https://github.com/samuelbozio/Teste_OverStep" target="_blank" rel="noopener">
+      <h3>OverStep</h3>
+      <p>Clean Node.js backend for data processing, paired with a lightweight, responsive frontend.</p>
+      <span class="tags">Node.js · Full Stack</span>
+    </a>
+    <a class="project" href="https://github.com/samuelbozio/TesteTecnicoVersoTech" target="_blank" rel="noopener">
+      <h3>Poke-Redux Manager</h3>
+      <p>Frontend challenge using Redux for state management, consuming the PokeAPI with optimized asynchronous calls.</p>
+      <span class="tags">React · Redux</span>
+    </a>
+    <a class="project" href="https://github.com/samuelbozio/TesteInterProcess-ClinicaACME" target="_blank" rel="noopener">
+      <h3>ACME Clinic System</h3>
+      <p>Management software using Entity Framework Core for ORM and LINQ for complex data filtering and relationships.</p>
+      <span class="tags">EF Core · LINQ</span>
+    </a>
+    <a class="project" href="https://github.com/samuelbozio/Shared-Drawing-Panel.js" target="_blank" rel="noopener">
+      <h3>Real-time drawing board</h3>
+      <p>Multiplayer canvas app powered by WebSockets and modern JavaScript.</p>
+      <span class="tags">WebSockets · JavaScript</span>
+    </a>
+    <a class="project" href="https://github.com/samuelbozio/Flutter_AppLayout" target="_blank" rel="noopener">
+      <h3>E-commerce UI</h3>
+      <p>Mobile interface design focused on user experience and smooth animations.</p>
+      <span class="tags">Flutter · Dart</span>
+    </a>
+    <a class="project" href="https://github.com/samuelbozio/AudioVisualizer_JavaScript/tree/main" target="_blank" rel="noopener">
+      <h3>Audio visualizer</h3>
+      <p>Experimental project using the Web Audio API to visualize sound frequencies in real time.</p>
+      <span class="tags">Web Audio API</span>
+    </a>
+    <a class="project" href="https://github.com/samuelbozio/3D-House-Viewer_threejs" target="_blank" rel="noopener">
+      <h3>3D building viewer</h3>
+      <p>Interactive 3D viewer for buildings, running right in the browser.</p>
+      <span class="tags">Three.js</span>
+    </a>
+  </div>
+</section>
+
+<section id="recommendations">
+  <div class="wrap">
+    <h2>What colleagues say</h2>
+    <div class="quotes">
+      <blockquote><p>“Samuel is one of the best developers I’ve had the pleasure of working with. His analytical skills and focus on solutions make him a highly capable professional with real talent for technology!”</p><footer><b>Michel Barbosa</b>Rodosoft</footer></blockquote>
+      <blockquote><p>“A very competent and committed Full Stack .NET developer. He works confidently on both backend and frontend, always looking for high-performance solutions.”</p><footer><b>Rian Souza</b>GVDasa</footer></blockquote>
+      <blockquote><p>“Extremely competent and collaborative. His contribution goes beyond code, inspiring the whole team to improve both technically and personally.”</p><footer><b>Arthur Viegas</b>GVDasa</footer></blockquote>
+      <blockquote><p>“Working with Samuel was a very positive experience. He stands out for his responsibility, organization, and practical vision when building solutions, with a focus on quality, code clarity, and delivering value to the team.”</p><footer><b>Mauricio Moreira</b>GVDasa</footer></blockquote>
+      <blockquote><p>“Besides being a technically solid developer, he stands out for his proactivity, organization, and ease of working in a team.”</p><footer><b>Nicolas Gabriel</b>Rodosoft Tecnologia</footer></blockquote>
+      <blockquote><p>“Samuel has always been interested and extremely dedicated. He has a critical eye, constantly looks for new solutions, and keeps a professional attitude regardless of hierarchy.”</p><footer><b>Gabriel Soares</b>Rodosoft Tecnologia</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let’s build something together.</h2>
+    <div class="actions">
+      <a class="btn primary" href="mailto:contact@samuelbozio.com">contact@samuelbozio.com</a>
+      <a class="btn" href="https://github.com/samuelbozio" target="_blank" rel="noopener">github.com/samuelbozio</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><footer class="end">© Samuel Bozio</footer></div>
+
+<script>
+(function(){
+  var b=document.getElementById('theme'),r=document.documentElement;
+  b.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
 </body>
 </html>
